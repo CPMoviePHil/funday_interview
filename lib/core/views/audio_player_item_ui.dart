@@ -1,15 +1,47 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../utils/format_util.dart';
+import '../bloc/media_download/media_download_cubit.dart';
+import '../model/media_audio_model.dart';
+import '../repositories/media_list_repository.dart';
+
 
 class AudioPlayerItemUI extends StatelessWidget {
+
+  final MediaAudioModel model;
+
+  const AudioPlayerItemUI({super.key, required this.model});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<MediaDownloadCubit>(
+      create: (_) => MediaDownloadCubit(model: model, repository: context.read<MediaListRepository>()),
+      child: AudioPlayerItem(
+        title: model.title,
+        url: model.url,
+        path: model.filePath,
+        datetime: model.modifiedDate,
+      ),
+    );
+  }
+}
+
+
+class AudioPlayerItem extends StatefulWidget {
 
   final String title;
   final String? url;
   final String? path;
   final String? datetime;
 
-  const AudioPlayerItemUI({super.key, required this.title, this.url, this.path, this.datetime});
+  const AudioPlayerItem({super.key, required this.title, this.url, this.path, this.datetime});
+
+  @override
+  State<AudioPlayerItem> createState() => _AudioPlayerItemState();
+}
+
+class _AudioPlayerItemState extends State<AudioPlayerItem> {
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +59,8 @@ class AudioPlayerItemUI extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  title,
-                  style: TextStyle(fontSize: 20),
+                  widget.title,
+                  style: TextStyle(fontSize: 18),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
@@ -38,29 +70,46 @@ class AudioPlayerItemUI extends StatelessWidget {
                   border: Border.all(width: 0.8),
                   borderRadius: BorderRadius.all(Radius.circular(5)),
                 ),
-                child: path != null ? Row(
-                  children: <Widget>[
-                    Icon(
-                      Icons.play_arrow_sharp,
-                    ),
-                    Text("播放"),
-                  ],
-                ) : Row(
-                  children: [
-                    Icon(
-                      Icons.file_download_outlined,
-                    ),
-                    Text("下載")
-                  ],
+                child: BlocBuilder<MediaDownloadCubit, MediaDownloadState>(
+                  builder: (_, state) {
+                    switch (state) {
+                      case MediaDownloadInitial _:
+                      case MediaDownloadFailed _:
+                        return InkWell(
+                          onTap: () async => await context.read<MediaDownloadCubit>().download(),
+                          child: Row(
+                            children: <Widget>[
+                              Icon(Icons.file_download_outlined),
+                              Text("下載")
+                            ],
+                          ),
+                        );
+                      case MediaDownloading _:
+                        return Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Text("下載中...")
+                          ],
+                        );
+                      case MediaDownloadFinished _:
+                        return Row(
+                          children: <Widget>[
+                            Icon(Icons.play_arrow_sharp),
+                            Text("播放"),
+                          ],
+                        );
+                    }
+                  },
                 ),
               )
             ],
           ),
+          SizedBox(height: 10),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: <Widget>[
-              if (datetime != null)
-                Text(timeFormatter.format(DateTime.parse(datetime!))),
+              if (widget.datetime != null)
+                Text(timeFormatter.format(DateTime.parse(widget.datetime!))),
             ],
           )
         ],

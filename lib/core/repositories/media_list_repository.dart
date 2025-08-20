@@ -11,7 +11,7 @@ import '../storage/db_provider.dart';
 
 import 'base_repository.dart';
 
-class MediaListRepository with RepositoryMixin implements BaseRepository<MediaAudioModel> {
+class MediaListRepository with RepositoryMixin<MediaAudioModel> implements BaseRepository<MediaAudioModel> {
 
   @override
   Future<void> delete(int id) async {
@@ -62,15 +62,20 @@ class MediaListRepository with RepositoryMixin implements BaseRepository<MediaAu
   @override
   Future<void> update(MediaAudioModel model) async {
     final db = await dbProvider.database;
-    final value = model.toJsonMap();
+    final jsonMap = model.toJsonMap();
 
-    if (value != null) {
+    if (jsonMap != null) {
+      log("[update] $jsonMap");
       await db.update(
         AppDatabase.mediaTable,
-        value,
+        jsonMap,
         where: "${AppDatabase.columnMediaId} = ?",
         whereArgs: [model.id],
       );
+      final updatedModel = await query(model.id);
+      if (updatedModel != null) {
+        streamController.add(updatedModel);
+      }
     }
   }
 
@@ -135,5 +140,4 @@ class MediaListRepository with RepositoryMixin implements BaseRepository<MediaAu
       throw Exception("failed to get http response");
     }
   }
-
 }

@@ -23,7 +23,9 @@ class _HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MediaListCubit>(
-      create: (_) => MediaListCubit(context.read<MediaListRepository>())..getPageData(),
+      create: (_) => MediaListCubit(context.read<MediaListRepository>())
+        ..listen()
+        ..getPageData(),
       child: Scaffold(
         appBar: AppBar(
           title: Text(

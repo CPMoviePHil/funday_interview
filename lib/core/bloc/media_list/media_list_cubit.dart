@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -15,6 +16,7 @@ class MediaListCubit extends Cubit<MediaListState> {
         super(const MediaListInitialState());
 
   final MediaListRepository _repository;
+  StreamSubscription<MediaAudioModel>? _updateSubscription;
   Timer? _debounce;
   int _page = 1;
 
@@ -32,9 +34,31 @@ class MediaListCubit extends Cubit<MediaListState> {
     });
   }
 
+  void listen() {
+    if (_updateSubscription != null) _updateSubscription!.cancel();
+    _updateSubscription = _repository.stream.listen((data) {
+      log("[MediaListCubit] new data $data");
+      if (state is MediaListDataState) {
+        final currentState = state as MediaListDataState;
+        final List<int> mediaIds = currentState.values.map((e) => e.id).toList();
+
+        if (mediaIds.contains(data.id)) {
+          final int index = mediaIds.indexOf(data.id);
+          final List<MediaAudioModel> values = List<MediaAudioModel>.from(currentState.values);
+          final temp = data;
+          values.remove(values[index]);
+          values.insert(index, temp);
+
+          emit(MediaListDataState(values));
+        }
+      }
+    });
+  }
+
   @override
   Future<void> close() {
     _debounce?.cancel();
+    _updateSubscription?.cancel();
     _repository.close();
     return super.close();
   }

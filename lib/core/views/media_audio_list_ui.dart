@@ -63,12 +63,7 @@ class _MediaAudioListState extends State<MediaAudioListUI> {
               itemBuilder: (_, int index) {
                 final MediaAudioModel model = state.values[index];
 
-                return AudioPlayerItemUI(
-                  title: model.title,
-                  url: model.url,
-                  path: model.filePath,
-                  datetime: model.modifiedDate,
-                );
+                return AudioPlayerItemUI(model: model);
               },
               itemCount: state.values.length,
             );
