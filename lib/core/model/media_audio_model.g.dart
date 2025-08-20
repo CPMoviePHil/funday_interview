@@ -56,6 +56,14 @@ class _$MediaAudioModelSerializer
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
     }
+    value = object.fileName;
+    if (value != null) {
+      result
+        ..add('fileName')
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
+    }
     value = object.fileExt;
     if (value != null) {
       result
@@ -135,6 +143,14 @@ class _$MediaAudioModelSerializer
                   )
                   as String?;
           break;
+        case 'fileName':
+          result.fileName =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
+          break;
         case 'file_ext':
           result.fileExt =
               serializers.deserialize(
@@ -175,6 +191,8 @@ class _$MediaAudioModel extends MediaAudioModel {
   @override
   final String? filePath;
   @override
+  final String? fileName;
+  @override
   final String? fileExt;
   @override
   final String? modifiedDate;
@@ -190,6 +208,7 @@ class _$MediaAudioModel extends MediaAudioModel {
     this.summary,
     this.url,
     this.filePath,
+    this.fileName,
     this.fileExt,
     this.modifiedDate,
     this.createAt,
@@ -210,6 +229,7 @@ class _$MediaAudioModel extends MediaAudioModel {
         summary == other.summary &&
         url == other.url &&
         filePath == other.filePath &&
+        fileName == other.fileName &&
         fileExt == other.fileExt &&
         modifiedDate == other.modifiedDate &&
         createAt == other.createAt;
@@ -223,6 +243,7 @@ class _$MediaAudioModel extends MediaAudioModel {
     _$hash = $jc(_$hash, summary.hashCode);
     _$hash = $jc(_$hash, url.hashCode);
     _$hash = $jc(_$hash, filePath.hashCode);
+    _$hash = $jc(_$hash, fileName.hashCode);
     _$hash = $jc(_$hash, fileExt.hashCode);
     _$hash = $jc(_$hash, modifiedDate.hashCode);
     _$hash = $jc(_$hash, createAt.hashCode);
@@ -238,6 +259,7 @@ class _$MediaAudioModel extends MediaAudioModel {
           ..add('summary', summary)
           ..add('url', url)
           ..add('filePath', filePath)
+          ..add('fileName', fileName)
           ..add('fileExt', fileExt)
           ..add('modifiedDate', modifiedDate)
           ..add('createAt', createAt))
@@ -269,6 +291,10 @@ class MediaAudioModelBuilder
   String? get filePath => _$this._filePath;
   set filePath(String? filePath) => _$this._filePath = filePath;
 
+  String? _fileName;
+  String? get fileName => _$this._fileName;
+  set fileName(String? fileName) => _$this._fileName = fileName;
+
   String? _fileExt;
   String? get fileExt => _$this._fileExt;
   set fileExt(String? fileExt) => _$this._fileExt = fileExt;
@@ -291,6 +317,7 @@ class MediaAudioModelBuilder
       _summary = $v.summary;
       _url = $v.url;
       _filePath = $v.filePath;
+      _fileName = $v.fileName;
       _fileExt = $v.fileExt;
       _modifiedDate = $v.modifiedDate;
       _createAt = $v.createAt;
@@ -329,6 +356,7 @@ class MediaAudioModelBuilder
           summary: summary,
           url: url,
           filePath: filePath,
+          fileName: fileName,
           fileExt: fileExt,
           modifiedDate: modifiedDate,
           createAt: createAt,

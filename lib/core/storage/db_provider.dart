@@ -13,6 +13,7 @@ class AppDatabase {
   static final columnMediaSummary = "summary";
   static final columnMediaUrl = "url";
   static final columnMediaFilePath = "filePath";
+  static final columnMediaFileName = "fileName";
 
   static final columnMediaFileExt = "file_ext";
   static final columnMediaModifiedDate = "modified";
@@ -25,6 +26,7 @@ class AppDatabase {
     $columnMediaSummary TEXT,
     $columnMediaUrl TEXT,
     $columnMediaFilePath TEXT,
+    $columnMediaFileName TEXT,
     $columnMediaFileExt TEXT,
     $columnMediaModifiedDate TEXT,
     $columnMediaCreateAt INTEGER

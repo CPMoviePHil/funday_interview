@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../core/bloc/media_list/media_list_cubit.dart';
 import '../core/repositories/media_list_repository.dart';
+import '../core/views/appbar_ui.dart';
 import '../core/views/media_audio_list_ui.dart';
 
 class HomePage extends StatelessWidget {
@@ -27,15 +28,7 @@ class _HomePage extends StatelessWidget {
         ..listen()
         ..getPageData(),
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(
-            "FUNDAY",
-            style: TextStyle(fontSize: 25, fontWeight: FontWeight.w900),
-          ),
-          elevation: 2,
-          backgroundColor: Colors.white,
-          shadowColor: Colors.black,
-        ),
+        appBar: funDayAppBar(context: context),
         body: MediaAudioListUI(),
       ),
     );

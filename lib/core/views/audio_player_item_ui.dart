@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../utils/format_util.dart';
 import '../bloc/media_download/media_download_cubit.dart';
@@ -17,12 +18,7 @@ class AudioPlayerItemUI extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<MediaDownloadCubit>(
       create: (_) => MediaDownloadCubit(model: model, repository: context.read<MediaListRepository>()),
-      child: AudioPlayerItem(
-        title: model.title,
-        url: model.url,
-        path: model.filePath,
-        datetime: model.modifiedDate,
-      ),
+      child: AudioPlayerItem(model: model),
     );
   }
 }
@@ -30,12 +26,9 @@ class AudioPlayerItemUI extends StatelessWidget {
 
 class AudioPlayerItem extends StatefulWidget {
 
-  final String title;
-  final String? url;
-  final String? path;
-  final String? datetime;
+  final MediaAudioModel model;
 
-  const AudioPlayerItem({super.key, required this.title, this.url, this.path, this.datetime});
+  const AudioPlayerItem({super.key, required this.model});
 
   @override
   State<AudioPlayerItem> createState() => _AudioPlayerItemState();
@@ -59,7 +52,7 @@ class _AudioPlayerItemState extends State<AudioPlayerItem> {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  widget.title,
+                  widget.model.title,
                   style: TextStyle(fontSize: 18),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -92,11 +85,14 @@ class _AudioPlayerItemState extends State<AudioPlayerItem> {
                           ],
                         );
                       case MediaDownloadFinished _:
-                        return Row(
-                          children: <Widget>[
-                            Icon(Icons.play_arrow_sharp),
-                            Text("播放"),
-                          ],
+                        return InkWell(
+                          onTap: () => context.push("/audio_player", extra: widget.model),
+                          child: Row(
+                            children: <Widget>[
+                              Icon(Icons.play_arrow_sharp),
+                              Text("播放"),
+                            ],
+                          ),
                         );
                     }
                   },
@@ -108,8 +104,8 @@ class _AudioPlayerItemState extends State<AudioPlayerItem> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: <Widget>[
-              if (widget.datetime != null)
-                Text(timeFormatter.format(DateTime.parse(widget.datetime!))),
+              if (widget.model.modifiedDate != null)
+                Text(timeFormatter.format(DateTime.parse(widget.model.modifiedDate!))),
             ],
           )
         ],

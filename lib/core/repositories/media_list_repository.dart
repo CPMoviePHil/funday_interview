@@ -51,6 +51,7 @@ class MediaListRepository with RepositoryMixin<MediaAudioModel> implements BaseR
         ..summary = maps.first[AppDatabase.columnMediaSummary]
         ..url = maps.first[AppDatabase.columnMediaUrl]
         ..filePath = maps.first[AppDatabase.columnMediaFilePath]
+        ..fileName = maps.first[AppDatabase.columnMediaFileName]
         ..fileExt = maps.first[AppDatabase.columnMediaFileExt]
         ..modifiedDate = maps.first[AppDatabase.columnMediaModifiedDate]
         ..createAt = maps.first[AppDatabase.columnMediaCreateAt],
@@ -73,6 +74,7 @@ class MediaListRepository with RepositoryMixin<MediaAudioModel> implements BaseR
         whereArgs: [model.id],
       );
       final updatedModel = await query(model.id);
+
       if (updatedModel != null) {
         streamController.add(updatedModel);
       }
@@ -114,6 +116,7 @@ class MediaListRepository with RepositoryMixin<MediaAudioModel> implements BaseR
         ..summary = maps[index][AppDatabase.columnMediaSummary]
         ..url = maps[index][AppDatabase.columnMediaUrl]
         ..filePath = maps[index][AppDatabase.columnMediaFilePath]
+        ..fileName = maps[index][AppDatabase.columnMediaFileName]
         ..fileExt = maps[index][AppDatabase.columnMediaFileExt]
         ..modifiedDate = maps[index][AppDatabase.columnMediaModifiedDate]
         ..createAt = maps[index][AppDatabase.columnMediaCreateAt]

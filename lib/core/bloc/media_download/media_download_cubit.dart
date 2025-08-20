@@ -40,7 +40,10 @@ class MediaDownloadCubit extends Cubit<MediaDownloadState> {
           final file = File('${temp.path}/$filename.mp3');
           await file.writeAsBytes(response.bodyBytes);
           log("[download] ${file.path}");
-          final updateModel = _model.rebuild((e) => e.filePath = file.path);
+          final updateModel = _model.rebuild((e) => e
+            ..fileName = filename
+            ..filePath = file.path,
+          );
           await _repository.update(updateModel);
           emit(MediaDownloadFinished());
         }
