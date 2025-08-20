@@ -22,7 +22,7 @@ class MediaListCubit extends Cubit<MediaListState> {
 
   Future<void> getPageData() async {
     if (_debounce?.isActive ?? false) _debounce?.cancel();
-    _debounce = Timer(const Duration(seconds: 2), () async {
+    _debounce = Timer(const Duration(milliseconds: 800), () async {
       final List<MediaAudioModel> models = await _repository.getPageData(_page);
       if (state is MediaListInitialState) {
         emit(MediaListDataState(models));
