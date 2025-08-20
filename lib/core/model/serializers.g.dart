@@ -7,6 +7,13 @@ part of 'serializers.dart';
 // **************************************************************************
 
 Serializers _$serializers =
-    (Serializers().toBuilder()..add(MediaAudioModel.serializer)).build();
+    (Serializers().toBuilder()
+          ..add(MediaAudioModel.serializer)
+          ..add(MediaDataResponse.serializer)
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(MediaAudioModel)]),
+            () => ListBuilder<MediaAudioModel>(),
+          ))
+        .build();
 
 // ignore_for_file: deprecated_member_use_from_same_package,type=lint

@@ -13,12 +13,15 @@ abstract class MediaAudioModel implements Built<MediaAudioModel, MediaAudioModel
   String get title;
   String? get summary;
   String? get url;
+  String? get filePath ;
 
   @BuiltValueField(wireName: "file_ext")
   String? get fileExt;
 
   @BuiltValueField(wireName: "modified")
   String? get modifiedDate;
+
+  int? get createAt;
 
   MediaAudioModel._();
 

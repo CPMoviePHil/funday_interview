@@ -48,6 +48,14 @@ class _$MediaAudioModelSerializer
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
     }
+    value = object.filePath;
+    if (value != null) {
+      result
+        ..add('filePath')
+        ..add(
+          serializers.serialize(value, specifiedType: const FullType(String)),
+        );
+    }
     value = object.fileExt;
     if (value != null) {
       result
@@ -63,6 +71,12 @@ class _$MediaAudioModelSerializer
         ..add(
           serializers.serialize(value, specifiedType: const FullType(String)),
         );
+    }
+    value = object.createAt;
+    if (value != null) {
+      result
+        ..add('createAt')
+        ..add(serializers.serialize(value, specifiedType: const FullType(int)));
     }
     return result;
   }
@@ -113,6 +127,14 @@ class _$MediaAudioModelSerializer
                   )
                   as String?;
           break;
+        case 'filePath':
+          result.filePath =
+              serializers.deserialize(
+                    value,
+                    specifiedType: const FullType(String),
+                  )
+                  as String?;
+          break;
         case 'file_ext':
           result.fileExt =
               serializers.deserialize(
@@ -128,6 +150,11 @@ class _$MediaAudioModelSerializer
                     specifiedType: const FullType(String),
                   )
                   as String?;
+          break;
+        case 'createAt':
+          result.createAt =
+              serializers.deserialize(value, specifiedType: const FullType(int))
+                  as int?;
           break;
       }
     }
@@ -146,9 +173,13 @@ class _$MediaAudioModel extends MediaAudioModel {
   @override
   final String? url;
   @override
+  final String? filePath;
+  @override
   final String? fileExt;
   @override
   final String? modifiedDate;
+  @override
+  final int? createAt;
 
   factory _$MediaAudioModel([void Function(MediaAudioModelBuilder)? updates]) =>
       (MediaAudioModelBuilder()..update(updates))._build();
@@ -158,8 +189,10 @@ class _$MediaAudioModel extends MediaAudioModel {
     required this.title,
     this.summary,
     this.url,
+    this.filePath,
     this.fileExt,
     this.modifiedDate,
+    this.createAt,
   }) : super._();
   @override
   MediaAudioModel rebuild(void Function(MediaAudioModelBuilder) updates) =>
@@ -176,8 +209,10 @@ class _$MediaAudioModel extends MediaAudioModel {
         title == other.title &&
         summary == other.summary &&
         url == other.url &&
+        filePath == other.filePath &&
         fileExt == other.fileExt &&
-        modifiedDate == other.modifiedDate;
+        modifiedDate == other.modifiedDate &&
+        createAt == other.createAt;
   }
 
   @override
@@ -187,8 +222,10 @@ class _$MediaAudioModel extends MediaAudioModel {
     _$hash = $jc(_$hash, title.hashCode);
     _$hash = $jc(_$hash, summary.hashCode);
     _$hash = $jc(_$hash, url.hashCode);
+    _$hash = $jc(_$hash, filePath.hashCode);
     _$hash = $jc(_$hash, fileExt.hashCode);
     _$hash = $jc(_$hash, modifiedDate.hashCode);
+    _$hash = $jc(_$hash, createAt.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -200,8 +237,10 @@ class _$MediaAudioModel extends MediaAudioModel {
           ..add('title', title)
           ..add('summary', summary)
           ..add('url', url)
+          ..add('filePath', filePath)
           ..add('fileExt', fileExt)
-          ..add('modifiedDate', modifiedDate))
+          ..add('modifiedDate', modifiedDate)
+          ..add('createAt', createAt))
         .toString();
   }
 }
@@ -226,6 +265,10 @@ class MediaAudioModelBuilder
   String? get url => _$this._url;
   set url(String? url) => _$this._url = url;
 
+  String? _filePath;
+  String? get filePath => _$this._filePath;
+  set filePath(String? filePath) => _$this._filePath = filePath;
+
   String? _fileExt;
   String? get fileExt => _$this._fileExt;
   set fileExt(String? fileExt) => _$this._fileExt = fileExt;
@@ -233,6 +276,10 @@ class MediaAudioModelBuilder
   String? _modifiedDate;
   String? get modifiedDate => _$this._modifiedDate;
   set modifiedDate(String? modifiedDate) => _$this._modifiedDate = modifiedDate;
+
+  int? _createAt;
+  int? get createAt => _$this._createAt;
+  set createAt(int? createAt) => _$this._createAt = createAt;
 
   MediaAudioModelBuilder();
 
@@ -243,8 +290,10 @@ class MediaAudioModelBuilder
       _title = $v.title;
       _summary = $v.summary;
       _url = $v.url;
+      _filePath = $v.filePath;
       _fileExt = $v.fileExt;
       _modifiedDate = $v.modifiedDate;
+      _createAt = $v.createAt;
       _$v = null;
     }
     return this;
@@ -279,8 +328,10 @@ class MediaAudioModelBuilder
           ),
           summary: summary,
           url: url,
+          filePath: filePath,
           fileExt: fileExt,
           modifiedDate: modifiedDate,
+          createAt: createAt,
         );
     replace(_$result);
     return _$result;
